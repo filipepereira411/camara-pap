@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controlo Remoto TI - Câmaras IP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .btn-global {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-global:hover {
+            background-color: #0056b3;
+        }
+        .grid-camaras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        .card-camara {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-header {
+            background-color: #252525;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status {
+            font-size: 0.85rem;
+            color: #4caf50;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-container img, 
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+        .card-footer {
+            padding: 10px 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            background-color: #1a1a1a;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📹 Controlo Remoto TI — Painel de Vigilância</h1>
+        <button class="btn-global" onclick="recarregarTodas()">🔄 Atualizar Todas</button>
+    </header>
+
+    <div class="grid-camaras">
+        
+        <!-- CÂMARA 1: YI IoT (192.168.1.88) -->
+        <div class="card-camara">
+            <div class="card-header">
+                <strong>Câmara 1 — YI IoT (.88)</strong>
+                <span class="status" id="status-1">● Ativa</span>
+            </div>
+            <div class="video-container">
+                <!-- OPÇÃO A: Se usares go2rtc/MediaMTX no PC (ex: localhost:1984), usa o iframe abaixo -->
+                <iframe id="cam-1" src="http://localhost:1984/stream.html?src=camara_yi" allowfullscreen></iframe>
+                
+                <!-- OPÇÃO B: Se a câmara tiver snapshot HTTP direto (yi-hack), comenta o iframe acima e descomenta a linha abaixo -->
+                <!-- <img id="cam-1-img" src="http://192.168.1" alt="Sem sinal na Câmara 1"> -->
+            </div>
+            <div class="card-footer">
+                <button onclick="recarregarCamara('cam-1')">Recarregar</button>
+                <button onclick="ecrãInteiro('cam-1')">Ecrã Inteiro</button>
+            </div>
+        </div>
+
+        <!-- CÂMARA 2: Local / Router FGW (.254) -->
+        <div class="card-camara">
+            <div class="card-header">
+                <strong>Câmara 2 — Local / FGW (.254)</strong>
+                <span class="status" id="status-2">● Ativa</span>
+            </div>
+            <div class="video-container">
+                <!-- Ajusta a porta (ex: :8080) e o caminho conforme configuraste no FiberGateway -->
+                <img id="cam-2" src="http://192.168.1" alt="A aguardar sinal de 192.168.1.254...">
+            </div>
+            <div class="card-footer">
+                <button onclick="recarregarCamara('cam-2')">Recarregar</button>
+                <button onclick="ecrãInteiro('cam-2')">Ecrã Inteiro</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function recarregarCamara(id) {
+            const elemento = document.getElementById(id);
+            if (elemento) {
+                const urlAtual = elemento.src.split('?')[0];
+                // Adiciona timestamp para forçar o navegador a limpar a cache
+                elemento.src = urlAtual + '?t=' + new Date().getTime();
+            }
+        }
+
+        function recarregarTodas() {
+            recarregarCamara('cam-1');
+            recarregarCamara('cam-2');
+        }
+
+        function ecrãInteiro(id) {
+            const elemento = document.getElementById(id);
+            if (elemento.requestFullscreen) {
+                elemento.requestFullscreen();
+            } else if (elemento.webkitRequestFullscreen) {
+                elemento.webkitRequestFullscreen();
+            }
+        }
+    </script>
+
+</body>
+</html>
