@@ -1,3 +1,11 @@
+// Carrega .env local (sem dependencias) - o segredo nunca vai para o repositorio
+try {
+  const __fs = require('fs'); const __p = require('path').join(__dirname, '.env');
+  if (__fs.existsSync(__p)) for (const __l of __fs.readFileSync(__p, 'utf8').split(/\r?\n/)) {
+    const __m = __l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (__m && process.env[__m[1]] === undefined) process.env[__m[1]] = __m[2].replace(/^["']|["']$/g, '').trim();
+  }
+} catch (__e) {}
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -5,8 +13,8 @@ const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 
 // 🔐 CREDENCIAIS DO TEU SUPABASE MAPEADAS
-const SUPABASE_URL = 'https://kunhccixuvswfzapenld.supabase.co';
-const SUPABASE_KEY = 'sb_secret_s18pcBqSmiQshqiRGgY4mA_xJel4x8f'; // Secret key para escrita bypass-RLS no backend
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://kunhccixuvswfzapenld.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
 
 // Inicializa o cliente Supabase
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
