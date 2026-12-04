@@ -1,5 +1,7 @@
-﻿.env*
+.env*
 data/
 node_modules/
 *.log
-.git/
+server.js
+package.json
+package-lock.json
