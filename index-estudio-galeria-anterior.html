@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilipeCams — Estúdio & Galeria (FLDA)</title>
+  <meta name="theme-color" content="#e53935" />
+  <style>
+    :root {
+      --bg: #0b0e13; --card: #131820; --soft: #1a212c; --bd: #252e3d;
+      --tx: #f1f5f9; --mut: #94a3b8; --red: #e53935; --red-h: #ff4d49;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--tx); min-height: 100vh; display: flex; flex-direction: column; }
+    button, input, select { font: inherit; color: inherit; border: none; background: none; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* TOPBAR & HEADER AVE TV */
+    .topbar { background: #07090d; border-bottom: 1px solid var(--bd); padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .live { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+    header { background: var(--card); border-bottom: 1px solid var(--bd); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--red); display: grid; place-items: center; color: #fff; font-size: 15px; }
+    .brand span { color: var(--red); }
+    .btn { padding: 8px 15px; border-radius: 9px; background: var(--red); color: #fff; font-weight: 600; font-size: 13px; }
+    .btn:hover { background: var(--red-h); }
+    .btn.out { background: var(--soft); border: 1px solid var(--bd); }
+
+    /* AUTH (AVE TV STYLE) */
+    .auth-wrap { flex: 1; display: grid; place-items: center; padding: 24px; }
+    .auth-box { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 26px; }
+    .tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; margin: 16px 0; }
+    .tab { flex: 1; padding: 8px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--mut); }
+    .tab.active { background: var(--soft); color: var(--tx); }
+    .inp { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--bd); background: var(--bg); margin-bottom: 11px; outline: none; }
+    .inp:focus { border-color: var(--red); }
+    .msg { font-size: 13px; margin-top: 10px; text-align: center; color: #4ade80; min-height: 18px; }
+
+    /* CÂMARA NATIVA (iOS / ANDROID) */
+    .cam-wrap { flex: 1; display: flex; flex-direction: column; background: #000; position: relative; min-height: calc(100vh - 110px); }
+    .viewer { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .viewer video { width: 100%; height: 100%; max-height: calc(100vh - 220px); object-fit: cover; }
+    video.mirror { transform: scaleX(-1); }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 5; }
+    .flash.go { animation: fl 0.3s ease-out; }
+    @keyframes fl { 0% { opacity: 1; } 100% { opacity: 0; } }
+    .rec-tag { position: absolute; top: 14px; left: 14px; background: var(--red); padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 6; }
+    .mode-switch { display: flex; justify-content: center; gap: 18px; padding: 10px; background: #000; font-size: 13px; font-weight: 700; color: var(--mut); }
+    .mode-switch button.on { color: #facc15; }
+    .cam-bar { height: 105px; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: space-around; padding: 0 20px; border-top: 1px solid #1a1a1a; }
+    .thumb { width: 48px; height: 48px; border-radius: 10px; background: #222; border: 2px solid #fff; background-size: cover; background-position: center; display: grid; place-items: center; font-size: 18px; }
+    .shutter { width: 68px; height: 68px; border-radius: 50%; background: #fff; border: 4px solid #000; box-shadow: 0 0 0 3px #fff; transition: 0.1s; }
+    .shutter.vid { background: var(--red); }
+    .shutter:active { transform: scale(0.92); }
+    .flip { width: 46px; height: 46px; border-radius: 50%; background: #222; font-size: 20px; display: grid; place-items: center; }
+
+    /* GALERIA GOOGLE PHOTOS */
+    .gal-wrap { flex: 1; max-width: 1150px; width: 100%; margin: 0 auto; padding: 22px 20px; }
+    .gal-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .search { background: var(--card); border: 1px solid var(--bd); border-radius: 99px; padding: 8px 16px; width: 100%; max-width: 340px; outline: none; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { padding: 7px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--bd); font-size: 13px; color: var(--mut); }
+    .pill.active { background: rgba(229,57,53,0.16); color: var(--red); border-color: var(--red); font-weight: 700; }
+    .date-lbl { font-size: 13px; font-weight: 700; color: var(--mut); margin: 18px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .tile { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--bd); position: relative; cursor: pointer; }
+    .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; }
+    .tile-badge { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.75); padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+
+    /* LIGHTBOX & ADMIN */
+    .lb { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 80; display: flex; flex-direction: column; padding: 18px; }
+    .lb-body { flex: 1; display: grid; place-items: center; overflow: hidden; }
+    .lb-body img, .lb-body video { max-width: 100%; max-height: 78vh; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; margin-top: 12px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--bd); font-size: 13px; }
+    footer { background: #07090d; border-top: 1px solid var(--bd); padding: 14px 20px; font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="live"><span class="dot"></span> ESTÚDIO CLOUD · FilipeCams</div>
+    <div id="topUser" style="color:var(--mut)">FLDA · Prova de Aptidão Profissional</div>
+  </div>
+
+  <header>
+    <div class="brand"><div class="mark">FC</div><div>Filipe<span>Cams</span></div></div>
+    <div id="navAuth" class="hidden" style="display:flex;gap:8px;align-items:center;">
+      <button class="btn out" onclick="showScreen('cam')">📸 Câmara</button>
+      <button class="btn out" onclick="showScreen('gal')">🖼️ Galeria</button>
+      <button class="btn" onclick="logout()">Sair</button>
+    </div>
+  </header>
+
+  <!-- 1. ECRÃ DE AUTENTICAÇÃO (AVE TV) -->
+  <section id="scrAuth" class="auth-wrap">
+    <div class="auth-box">
+      <h2>Acesso ao Estúdio</h2>
+      <p style="color:var(--mut);font-size:13px;margin-top:4px;">Entra para usar a câmara e guardar na tua galeria.</p>
+      <div class="tabs">
+        <button class="tab active" onclick="authTab('in')">Entrar</button>
+        <button class="tab" onclick="authTab('up')">Criar conta</button>
+        <button class="tab" onclick="authTab('rec')">Recuperar</button>
+      </div>
+
+      <form id="fIn" onsubmit="doLogin(event)">
+        <input id="inU" class="inp" placeholder="Utilizador ou Email (ex: admin)" required />
+        <input id="inP" class="inp" type="password" placeholder="Palavra-passe" required />
+        <button class="btn" style="width:100%">Entrar</button>
+      </form>
+
+      <form id="fUp" class="hidden" onsubmit="doReg(event)">
+        <input id="upU" class="inp" placeholder="Nome de utilizador" required minlength="3" />
+        <input id="upE" class="inp" type="email" placeholder="Email" required />
+        <select id="upR" class="inp">
+          <option value="Cliente">Perfil: Cliente</option>
+          <option value="Subgerente">Perfil: Subgerente</option>
+          <option value="Gerente">Perfil: Gerente</option>
+          <option value="Administrador">Perfil: Administrador</option>
+        </select>
+        <input id="upP" class="inp" type="password" placeholder="Palavra-passe (mín. 4)" required minlength="4" />
+        <button class="btn" style="width:100%">Criar Conta</button>
+      </form>
+
+      <form id="fRec" class="hidden" onsubmit="doRec(event)">
+        <input id="recU" class="inp" placeholder="Utilizador ou Email" required />
+        <div id="recStep2" class="hidden">
+          <input id="recC" class="inp" placeholder="Código de 6 dígitos" />
+          <input id="recP" class="inp" type="password" placeholder="Nova palavra-passe" />
+        </div>
+        <button id="recBtn" class="btn" style="width:100%">Pedir código</button>
+      </form>
+
+      <p id="msg" class="msg"></p>
+      <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px;">Admin demo: <b>admin</b> / <b>admin</b></p>
+    </div>
+  </section>
+
+  <!-- 2. ECRÃ CÂMARA NATIVA (iOS/ANDROID) -->
+  <section id="scrCam" class="cam-wrap hidden">
+    <div class="viewer">
+      <div id="flash" class="flash"></div>
+      <div id="recTag" class="rec-tag hidden">● A GRAVAR <span id="recTime">00:00</span></div>
+      <video id="camVideo" autoplay playsinline muted class="mirror"></video>
+    </div>
+    <div class="mode-switch">
