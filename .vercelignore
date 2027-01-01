@@ -1,0 +1,6 @@
+.git
+.env
+.env.*
+.vercel
+*.md
+filipecams-googlephotos-anterior.html
