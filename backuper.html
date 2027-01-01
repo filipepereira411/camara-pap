@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backuper — PAP / FilipeCams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+  :root{ --blue:#1a73e8; --blue-h:#1b66c9; --ink:#202124; --mut:#5f6368; --line:#e8eaed; --chipbg:#f1f3f4; --active:#e8f0fe; --active-ink:#1967d2; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Figtree',system-ui,sans-serif; background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .ms{ font-family:'Material Symbols Outlined'; font-size:22px; line-height:1; display:inline-block; vertical-align:-4px; }
+  header{ height:68px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+  .brand{ display:flex; align-items:center; gap:10px; font-size:20px; font-weight:800; }
+  .brand .ms{ color:var(--blue); }
+  .pill-btn{ background:var(--blue); color:#fff; border:none; padding:10px 20px; border-radius:9999px; font-weight:700; font-size:13px; cursor:pointer; }
+  .pill-btn:hover{ background:var(--blue-h); }
+  main{ max-width:980px; margin:0 auto; padding:28px 20px 48px; }
+  h1{ font-size:26px; font-weight:800; margin-bottom:6px; }
+  .sub{ color:var(--mut); font-size:14px; margin-bottom:24px; }
+  .card{ border:1px solid var(--line); border-radius:20px; padding:22px; margin-bottom:18px; box-shadow:0 1px 3px rgba(60,64,67,.08); }
+  .card h2{ font-size:16px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .card h2 .ms{ color:var(--blue); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+  a.site{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; background:var(--chipbg); color:var(--ink); text-decoration:none; font-size:13px; font-weight:600; transition:background .15s; }
+  a.site:hover{ background:var(--active); color:var(--active-ink); }
+  a.site .ms{ color:var(--blue); font-size:19px; }
+  code{ background:var(--chipbg); padding:2px 6px; border-radius:6px; font-size:12px; }
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .out{ background:var(--active); color:var(--active-ink); border:1px solid var(--line); }
+  textarea{ width:100%; height:220px; margin-top:14px; padding:14px; border:1px solid var(--line); border-radius:12px; font-family:Consolas,monospace; font-size:12px; color:var(--ink); background:#fafbfc; display:none; }
+  footer{ padding:20px; text-align:center; color:var(--mut); font-size:12px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="ms">backup</span>Backuper · PAP</div>
+  <button class="pill-btn" onclick="mostrarFonte()"><span class="ms" style="color:#fff">code</span> Ver código-fonte</button>
+</header>
+<main>
+  <h1>Backuper da PAP</h1>
+  <p class="sub">Código-fonte único: <code>index.html</code> · Repositório: <a href="https://github.com/filipepereira411/camara-pap" style="color:var(--blue)">github.com/filipepereira411/camara-pap</a> · Pasta local: <code>C:\Users\JCPereira\Desktop\Filipe Pereira\PAP</code></p>
+
+  <div class="card">
+    <h2><span class="ms">public</span>Sites Vercel (republicados)</h2>
+    <div class="grid">
+      <a class="site" href="https://filipecams.vercel.app"><span class="ms">photo_camera</span>filipecams.vercel.app (Site 11)</a>
+      <a class="site" href="https://filipecams-2.vercel.app"><span class="ms">photo_camera</span>filipecams-2.vercel.app (Site 4)</a>
+      <a class="site" href="https://filipecams-3.vercel.app"><span class="ms">photo_camera</span>filipecams-3.vercel.app</a>
+      <a class="site" href="https://filipesyncs.vercel.app"><span class="ms">sync</span>filipesyncs.vercel.app (Site 12)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ms">folder_shared</span>GitHub e âncoras oficiais</h2>
+    <div class="grid">
+      <a class="site" href="https://github.com/filipepereira411/camara-pap"><span class="ms">code</span>camara-pap (repo principal)</a>
+      <a class="site" href="https://github.com/filipepereira411/cenas-do-opencode"><span class="ms">code</span>cenas-do-opencode (repo separado)</a>
+      <a class="site" href="https://filipecams-2.lovable.app"><span class="ms">star</span>filipecams-2.lovable.app (Site principal)</a>
+      <a class="site" href="https://pap-sync-bridge.lovable.app"><span class="ms">hub</span>pap-sync-bridge.lovable.app (homepage)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ms">download</span>Backup do código-fonte</h2>
+    <p class="sub" style="text-align:left;margin-bottom:12px">O <code>index.html</code> é o código-fonte único (manto Google Photos). Podes descarregá-lo ou copiar o texto abaixo e guardá-lo onde quiseres.</p>
+    <div class="actions">
+      <a class="pill-btn" href="index.html" download="index.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px"><span class="ms" style="color:#fff">download</span>Descarregar index.html</a>
+      <button class="pill-btn out" onclick="mostrarFonte()">Copiar código</button>
+    </div>
+    <textarea id="fonte" readonly></textarea>
+    <div id="aviso" class="sub" style="margin-top:8px"></div>
+  </div>
+</main>
+<footer>FilipeCams · PAP de Filipe Pereira · FLDA · <a href="index.html" style="color:var(--blue)">Voltar ao site</a></footer>
+<script>
+  async function mostrarFonte(){
+    const t = document.getElementById('fonte');
+    try {
+      const r = await fetch('index.html');
+      t.value = await r.text();
+      t.style.display = 'block';
+      try { await navigator.clipboard.writeText(t.value); document.getElementById('aviso').textContent = 'Código copiado para a área de transferência.'; }
+      catch(e) { document.getElementById('aviso').textContent = 'Seleciona o texto acima e copia.'; }
+    } catch(e) { document.getElementById('aviso').textContent = 'Não foi possível ler index.html neste endereço.'; }
+  }
+</script>
+</body>
+</html>
