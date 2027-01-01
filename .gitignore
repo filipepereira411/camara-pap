@@ -1,1 +1,10 @@
-.vercel 
+# Nota de inversão: index.html é o código fonte e fica versionado no camara-pap (antes não estava); ignora apenas segredos, .vercel, dependências e logs.
+# Nota de backup (01/01/2027): tentativa de backup via backuper.html para TODOS os GitHub (filipepereira411) e Vercel CLI (flda-2 e flda-3). index.html, backuper.html e readme.md ficam versionados.
+.env
+.env.*
+!.env.example
+.vercel
+.git
+node_modules/
+data/
+*.log
