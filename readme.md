@@ -7,13 +7,13 @@
 - Projetos recriados na equipa Vercel **`flda-2`** (onde vivem os domínios): `filipecams`, `filipecams-2`, `filipecams-3`, `filipesyncs`. Nota: a CLI está autenticada como `flda-3` (conta pessoal); `--scope=flda-3` é recusado pela CLI, pelo que as equipas Usadas são `flda-2` (projetos/domínios) e `flda-3` (conta CLI).
 - **Todos voltaram a responder**: `filipecams.vercel.app`, `filipecams-2.vercel.app`, `filipecams-3.vercel.app`, `filipesyncs.vercel.app` e `https://filipe-antivirus.vercel.app`. O projecto `filipecams` (preset Express avariado) foi apagado e recriado, e o domínio `filipecams.vercel.app` voltou a ser-lhe atribuído.
 - **Novo projecto**: `Filipe Antivírus` em `C:\Users\JCPereira\Desktop\Filipe Pereira\Filipe Antivírus\` (GitHub `filipepereira411/filipe-antivirus`, Vercel `filipe-antivirus`), com login/registo/esqueci-me/logout e downloads EXE/APK.
-- **Fonte restaurada (01/01/2027):** `filipecams.html` (33339 bytes, `F47BD607…`, manto Google Photos) é o ficheiro correto indicado pelo utilizador e voltou a ser `index.html` em todos os sites e repos. A versão «Estúdio & Galeria (FLDA)» (10163 bytes, `96174EC1…`) foi preservada em `index-estudio-galeria-anterior.html`, sem apagar nada.
+- **Fonte restaurada (01/01/2027):** `index.html` = código-fonte = `filipecams.html` (33339 bytes, `F47BD607…`, manto Google Photos) = **exclusivamente** `filipecams.vercel.app`. A versão anterior «Estúdio & Galeria (FLDA)» (10163 bytes, `96174EC1…`) foi preservada em `index-estudio-galeria-anterior.html` e ficou nos outros sites `.vercel` (`filipecams-2`, `filipecams-3`, `filipesyncs`). Nada foi apagado.
 
 A PAP é o **FilipeCams**. Regra de ouro: **o código fonte é sempre igual e é um único ficheiro: `index.html`** (app autónoma, sem dependências externas nem build).
 
 **Resultado / Site 11:** https://filipecams.vercel.app/ (registado no `readme.md` do `camara-pap` como Site 11, antes dos links de código).
 
-**Fusão:** `filipecams-2.vercel.app` + `filipecams-3.vercel.app` foram fundidos num só `index.html` — os dois sites e o `filipecams.vercel.app` servem exatamente o mesmo ficheiro.
+**Separação final:** `filipecams.vercel.app` serve **apenas** `filipecams.html` / `index.html` (33339 B, manto Google Photos). `filipecams-2.vercel.app`, `filipecams-3.vercel.app` e `filipesyncs.vercel.app` servem a fonte anterior («Estúdio & Galeria (FLDA)», 10163 B, preservada em `index-estudio-galeria-anterior.html`).
 
 **Nada foi apagado do `camara-pap`:** todos os ficheiros do repositório (`server.js`, `ponte.html`, `package.json`, `package-lock.json`, `index_original.html`, `camara_códigofonte.html`, `controloremototi.html`, `filipecams.html`, `filipecams.png`, `fluxograma_filipepap.png`, `mail.html`, `.vercelignore`) fazem parte da PAP e permanecem intactos. Foi apenas **adicionado** `fluxograma_filipepap_novo.png` (diagrama atualizado; o antigo mantém-se).
 
@@ -25,15 +25,14 @@ A PAP é o **FilipeCams**. Regra de ouro: **o código fonte é sempre igual e é
 - SHA256 da versão atual (33339 bytes):
   `F47BD6075E1E06FCB240B8651193079F43E4CA122A4F0D7EC4368D2D2B689DEB`
 
-## Sites iguais (Vercel, equipa `flda-2` / FLDA2)
+## Sites Vercel (equipa `flda-2` / FLDA2)
 
-Todos servem exatamente o mesmo `index.html`:
-
-| Projeto Vercel | URL de produção |
-| --- | --- |
-| `filipecams` | https://filipecams.vercel.app |
-| `filipecams-2` | https://filipecams-2.vercel.app |
-| `filipecams-3` | https://filipecams-3.vercel.app |
+| Projeto Vercel | URL de produção | Ficheiro servido |
+| --- | --- | --- |
+| `filipecams` | https://filipecams.vercel.app | `filipecams.html` / `index.html` (33339 B, manto Google Photos) |
+| `filipecams-2` | https://filipecams-2.vercel.app | `index-estudio-galeria-anterior.html` (10163 B) |
+| `filipecams-3` | https://filipecams-3.vercel.app | `index-estudio-galeria-anterior.html` (10163 B) |
+| `filipesyncs` | https://filipesyncs.vercel.app | `index-estudio-galeria-anterior.html` (10163 B) |
 
 Aliases automáticos: `filipecams-flda-2.vercel.app`, `filipecams-2-flda-2.vercel.app`, `filipecams-3-flda-2.vercel.app`.
 
@@ -99,4 +98,4 @@ Houve uma inversão: antes constava que `index.html` **não** ia no `camara-pap`
 
 ## Regra de ouro
 
-Se alterares `index.html`, atualiza **os 3 projetos Vercel + os 2 repos GitHub (`camara-pap` e `cenas-do-opencode`) + as 2 pastas locais** no mesmo momento. Nunca deixes um site com versão diferente. Fonte de verdade = `PAP\index.html`.
+`index.html` = `filipecams.html` = código-fonte = **`filipecams.vercel.app` exclusivamente** (33339 B, `F47BD607…`). Se alterares essa fonte, atualiza `PAP\index.html`, `PAP\filipecams.html`, `cenas-do-opencode`, os 2 repos GitHub (`camara-pap` e `cenas-do-opencode`) e o projeto Vercel `filipecams` no mesmo momento. A versão «Estúdio & Galeria» (10163 B) fica preservada em `index-estudio-galeria-anterior.html` e nos projetos `filipecams-2`, `filipecams-3` e `filipesyncs`.
