@@ -100,7 +100,8 @@ Houve uma inversão: antes constava que `index.html` **não** ia no `camara-pap`
 
 - O conceito de **PC interativo com quem se fala** vem do **Dayton** (canal **Broken Arcade Machine**, também ligado a *Talking John Dog*), registado no `README.md` de `filipepereira411/Filipe-On-PC`.
 - **Aqui o personagem passa de Dayton para Filipe** — por isso **https://filipe-onpc.vercel.app/** (repo `filipepereira411/Filipe-On-PC`, HEAD `218ebef`). Modos: **🔶 Simulação**, **🟢 Modo real**, **▶ CMD (real)** e **outros modos (direção ao real)** (Normal, Gatinho, Feliz, A dormir, Gato, Simples).
-- **Comandos reais sem servidor externo:** `server-integrado.js` (Node puro, sem dependências) descarregável do próprio site + `Arrancar-Filipe.cmd` em 1 clique; ligação automática em `127.0.0.1:3011`. Espelhos: `filipeonpc.vercel.app`, `filipeogato.vercel.app`.
+- **Comandos reais sem servidor externo:** `server-integrado.js` (Node puro, sem dependências) descarregável do próprio site + `Arrancar-Filipe.cmd` em 1 clique; ligação automática em `127.0.0.1:3011`.
+- **Nome único / canónico: `Filipe-On-PC`** (repo `filipepereira411/Filipe-On-PC`, site `filipe-onpc.vercel.app`) — só ele reina; os antigos espelhos (`filipeonpc`, `filipeogato`) ficam apenas como histórico secundário.
 - O `backuper.html` inclui `katyj98.vercel.app` (YouTuber), `pc1-html` (Gest My PC), `Filipe-On-PC` e o mapa «de Dayton para Filipe».
 
 ## Regra de ouro
