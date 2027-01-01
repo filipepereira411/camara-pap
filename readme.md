@@ -7,7 +7,7 @@
 - Projetos recriados na equipa Vercel **`flda-2`** (onde vivem os domínios): `filipecams`, `filipecams-2`, `filipecams-3`, `filipesyncs`. Nota: a CLI está autenticada como `flda-3` (conta pessoal); `--scope=flda-3` é recusado pela CLI, pelo que as equipas Usadas são `flda-2` (projetos/domínios) e `flda-3` (conta CLI).
 - **Todos voltaram a responder**: `filipecams.vercel.app`, `filipecams-2.vercel.app`, `filipecams-3.vercel.app`, `filipesyncs.vercel.app` e `https://filipe-antivirus.vercel.app`. O projecto `filipecams` (preset Express avariado) foi apagado e recriado, e o domínio `filipecams.vercel.app` voltou a ser-lhe atribuído.
 - **Novo projecto**: `Filipe Antivírus` em `C:\Users\JCPereira\Desktop\Filipe Pereira\Filipe Antivírus\` (GitHub `filipepereira411/filipe-antivirus`, Vercel `filipe-antivirus`), com login/registo/esqueci-me/logout e downloads EXE/APK.
-- Fonte anterior com manto Google Photos (33339 bytes, `F47BD607…`) preservada em `filipecams-googlephotos-anterior.html`; `index.html` atual = 10163 bytes (`96174EC1…`, "Estúdio & Galeria (FLDA)", com secção `GALERIA GOOGLE PHOTOS`).
+- **Fonte restaurada (01/01/2027):** `filipecams.html` (33339 bytes, `F47BD607…`, manto Google Photos) é o ficheiro correto indicado pelo utilizador e voltou a ser `index.html` em todos os sites e repos. A versão «Estúdio & Galeria (FLDA)» (10163 bytes, `96174EC1…`) foi preservada em `index-estudio-galeria-anterior.html`, sem apagar nada.
 
 A PAP é o **FilipeCams**. Regra de ouro: **o código fonte é sempre igual e é um único ficheiro: `index.html`** (app autónoma, sem dependências externas nem build).
 
